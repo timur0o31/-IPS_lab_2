@@ -1,0 +1,15 @@
+{
+  "video": "mona-lisa-blur.avi",
+  "roi": null,
+  "frames": 558,
+  "tracked_frames": 556,
+  "tracking_percent": 99.64,
+  "modes": {
+    "detect": 174,
+    "flow": 382,
+    "hold": 2,
+    "lost": 0
+  },
+  "processing_seconds": 17.82,
+  "processing_fps": 31.31
+}

@@ -1,0 +1,15 @@
+{
+  "video": "mona-lisa-blur-extra-credit.avi",
+  "roi": null,
+  "frames": 558,
+  "tracked_frames": 556,
+  "tracking_percent": 99.64,
+  "modes": {
+    "detect": 166,
+    "flow": 390,
+    "hold": 2,
+    "lost": 0
+  },
+  "processing_seconds": 17.93,
+  "processing_fps": 31.13
+}
