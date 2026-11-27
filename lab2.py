@@ -39,7 +39,7 @@ def track(video_path, output_dir, label="Object", show=False, roi=None):
         while flag:
             polygon, mode = tracker.update(frame)
             modes[mode] += 1
-            if polygon is not None and mode != "hold":
+            if polygon is not None:
                 color = colors[mode]
                 cv2.polylines(frame, [np.int32(polygon)], True, color, 2,
                               cv2.LINE_AA)

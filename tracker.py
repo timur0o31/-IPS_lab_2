@@ -69,7 +69,8 @@ class Tracker:
     def detect(self,gray):
         points, descriptors = self.sift.detectAndCompute(gray, None)
         if descriptors is None or len(points) < 15:
-            return None
+            return None, False
+        min_matches = 14
         pairs = self.matcher.knnMatch(self.descriptors, descriptors, k=2)
         good = []
         for pair in pairs:
@@ -78,20 +79,20 @@ class Tracker:
             best, second_best = pair
             if best.distance < 0.75 * second_best.distance:
                 good.append(best)
-        if len(good) < 15:
-            return None
+        if len(good) < min_matches:
+            return None, True
         source = np.float32([self.reference_points[m.queryIdx].pt for m in good])
         target = np.float32([points[m.trainIdx].pt for m in good])
         matrix, mask = cv2.findHomography(source, target, cv2.RANSAC, 3) #
-        if mask is None or mask.sum() < 15 or self.polygon(matrix) is None:
-            return None
-        return matrix
+        if mask is None or mask.sum() < min_matches or self.polygon(matrix) is None:
+            return None, True
+        return matrix, True
 
     def update(self, frame):
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        matrix = self.detect(gray)
+        matrix, enough_keypoints = self.detect(gray)
         mode = "detect"
-        if matrix is None and self.matrix is not None:
+        if matrix is None and self.matrix is not None and enough_keypoints:
             matrix = self.follow(gray)
             mode = "flow"
         if matrix is not None:
