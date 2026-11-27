@@ -5,11 +5,11 @@
   "tracked_frames": 530,
   "tracking_percent": 94.98,
   "modes": {
-    "detect": 166,
-    "flow": 364,
+    "detect": 172,
+    "flow": 358,
     "hold": 10,
     "lost": 18
   },
-  "processing_seconds": 18.0,
-  "processing_fps": 31.01
+  "processing_seconds": 11.91,
+  "processing_fps": 46.85
 }

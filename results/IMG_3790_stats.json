@@ -1,0 +1,20 @@
+{
+  "video": "IMG_3790.MOV",
+  "roi": [
+    218,
+    391,
+    654,
+    1039
+  ],
+  "frames": 320,
+  "tracked_frames": 319,
+  "tracking_percent": 99.69,
+  "modes": {
+    "detect": 216,
+    "flow": 103,
+    "hold": 1,
+    "lost": 0
+  },
+  "processing_seconds": 37.22,
+  "processing_fps": 8.6
+}
