@@ -35,6 +35,8 @@ def track(video_path, output_dir, label="Object", show=False, roi=None):
             detect=(0, 255, 0),
             flow=(255, 190, 0),
             hold=(0, 145, 255))
+        info_font = cv2.FONT_HERSHEY_SIMPLEX
+        info_scale = 0.7
         start = perf_counter()
         while flag:
             polygon, mode = tracker.update(frame)
@@ -52,10 +54,13 @@ def track(video_path, output_dir, label="Object", show=False, roi=None):
                             0.6, color, 1, cv2.LINE_AA)
 
             info = f"Frame {frames} | {mode}"
-            cv2.putText(frame, info, (10, height - 12), cv2.FONT_HERSHEY_SIMPLEX,
-                        0.5, (0, 0, 0), 3, cv2.LINE_AA)
-            cv2.putText(frame, info, (10, height - 12), cv2.FONT_HERSHEY_SIMPLEX,
-                        0.5, (255, 255, 255), 1, cv2.LINE_AA)
+            (text_width, text_height), _ = cv2.getTextSize(info, info_font, info_scale, 2)
+            info_position = (max(0, width - text_width - 10),
+                             min(height - 1, text_height + 10))
+            cv2.putText(frame, info, info_position, info_font,
+                        info_scale, (0, 0, 0), 4, cv2.LINE_AA)
+            cv2.putText(frame, info, info_position, info_font,
+                        info_scale, (0, 255, 0), 2, cv2.LINE_AA)
             writer.write(frame)
             if frames in sample_indices:
                 samples.append(frame.copy())
@@ -98,41 +103,23 @@ def track(video_path, output_dir, label="Object", show=False, roi=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Трекинг объекта по ключевым точкам SIFT")
+    parser = argparse.ArgumentParser(description="Трекинг объекта")
     parser.add_argument("video", type=Path, help="Путь к входному видео")
     parser.add_argument(
         "--output",
         type=Path,
         default=Path(__file__).parent / "results",
-        help="Папка для результатов",
-    )
+        help="Папка для результатов")
     parser.add_argument("--label", default="Mona Lisa", help="Подпись рядом с рамкой")
     parser.add_argument("--show", action="store_true", help="Показывать видео во время обработки")
-    parser.add_argument(
-        "--roi",
-        type=int,
-        nargs=4,
-        metavar=("X", "Y", "WIDTH", "HEIGHT"),
-        help="Область объекта на первом кадре, в пикселях",
-    )
-
+    parser.add_argument("--roi",
+        type=int,nargs=4, metavar=("X", "Y", "WIDTH", "HEIGHT"),
+        help="Область объекта на первом кадре, в пикселях")
     args = parser.parse_args()
-    if not args.video.is_file():
-        parser.error(f"Файл не найден: {args.video}")
-    try:
-        stats = track(video_path=args.video,
-            output_dir=args.output,
-            label=args.label,
-            show=args.show,
-            roi=args.roi)
-    except ValueError as error:
-        parser.error(str(error))
-    print(f"Общее количество обработанных кадров: {stats['frames']}")
-    print(f"Кадров с рамкой: {stats['tracked_frames']} ({stats['tracking_percent']}%)")
-    print(f"Статистика: {stats['modes']}")
-    print(f"fps: {stats['processing_fps']} кадров/с")
-    print(f"Результаты: {args.output}")
-
+    stats = track(video_path=args.video,output_dir=args.output,
+            label=args.label,show=args.show,roi=args.roi)
+    print(f"Общее количество обработанных кадров: {stats['frames']}\n Кадров с рамкой: {stats['tracked_frames']} ({stats['tracking_percent']}%)")
+    print(f"Статистика: {stats['modes']}, fps: {stats['processing_fps']} кадров/с")
 
 if __name__ == "__main__":
     main()

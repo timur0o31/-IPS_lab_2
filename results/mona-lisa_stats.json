@@ -2,14 +2,14 @@
   "video": "mona-lisa.avi",
   "roi": null,
   "frames": 558,
-  "tracked_frames": 557,
-  "tracking_percent": 99.82,
+  "tracked_frames": 558,
+  "tracking_percent": 100.0,
   "modes": {
-    "detect": 193,
-    "flow": 364,
-    "hold": 1,
+    "detect": 198,
+    "flow": 360,
+    "hold": 0,
     "lost": 0
   },
-  "processing_seconds": 18.59,
-  "processing_fps": 30.02
+  "processing_seconds": 17.89,
+  "processing_fps": 31.19
 }
